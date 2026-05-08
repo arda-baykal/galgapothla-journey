@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galgapothla — Family Journey</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Lato', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F0F7F7;
+            margin: 0;
+            padding: 20px;
+            color: #1f2937;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #0F3656 0%, #164E6B 60%, #28BCB8 100%);
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .header h1 { margin: 0 0 8px 0; font-size: 28px; letter-spacing: -0.3px; }
+        .header p { margin: 0; opacity: 0.88; font-size: 14px; }
+        .how-to-read {
+            background: white;
+            border-left: 4px solid #28BCB8;
+            padding: 16px 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .how-to-read strong { color: #0F3656; }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #1f2937;
+        }
+        .legend-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+        .diagram-container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow-x: auto;
+            margin-bottom: 24px;
+        }
+        .mermaid { text-align: center; }
+        .questions {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+        }
+        .questions h2 {
+            color: #0F3656;
+            margin-top: 0;
+            font-size: 20px;
+            border-bottom: 2px solid #28BCB8;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+        .questions .intro {
+            font-size: 14px;
+            color: #4b5563;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .questions ol { padding-left: 20px; }
+        .questions li {
+            margin-bottom: 14px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .questions li strong { color: #0F3656; }
+        .context {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+        }
+        .context h2 {
+            color: #0F3656;
+            margin-top: 0;
+            font-size: 20px;
+            border-bottom: 2px solid #28BCB8;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+        .context h3 {
+            color: #0F3656;
+            font-size: 15px;
+            margin-bottom: 6px;
+            margin-top: 18px;
+        }
+        .context p, .context li {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #1f2937;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #6b7280;
+            font-size: 12px;
+        }
+        .callout {
+            background: #F0F7F7;
+            border-left: 4px solid #28BCB8;
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 12px;
+            color: #0F3656;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Galgapothla — Family Journey</h1>
+        <p>Proposed Mareto workflow · Prepared by HelpSeeker Technologies · May 8, 2026 · draft for review</p>
+    </div>
+
+    <div class="how-to-read">
+        <strong>How to read this:</strong> this diagram is a <em>draft</em> of how we understand the Galgapothla family journey. Colours show who is doing what at each step — the family or youth at the front door, the system handling automated checks and reminders, the casework team at the spine, the specialist streams that branch off for specific supports, Copper Drive House for transitional housing, Community Engagement and the linked expense log running alongside, and the holding and reporting states at the back. Please review, challenge anything that doesn't match how you actually work, and bring the questions at the bottom to our next conversation. It's much easier to sort out the shape of things before we start building — this is the moment.
+    </div>
+
+    <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#E8F4FD;border:2px solid #2196F3"></div> Family or Youth</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#FFF3E0;border:2px solid #FF9800"></div> System (Automated)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#E8F5E9;border:2px solid #4CAF50"></div> Casework Team</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#F3E5F5;border:2px solid #9C27B0"></div> Specialist Streams</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#FFF8E1;border:2px solid #FFC107"></div> Copper Drive House</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#FCE4EC;border:2px solid #E91E63"></div> Engagement &amp; Expenses</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#FFEBEE;border:2px solid #F44336"></div> Reporting · Hold · Exit</div>
+    </div>
+
+    <div class="diagram-container">
+        <div class="mermaid">
+flowchart TD
+    F1["1 · INQUIRY
+    Family or youth approaches Galgapothla
+    In person or by phone
+    MCFD may have advised the family to make contact"]
+    F2["2 · ELIGIBILITY
+    Universal criterion: child or youth connected to the nation
+    Eligible roles: parent, caregiver, the child or youth, someone aged out of care"]
+
+    M1["MCFD FILE INBOUND (separate workflow)
+    Selected youth and aged-out-of-care files transferred from MCFD
+    Existing records and historical documents loaded onto the family file"]
+
+    S1{"3 · ELIGIBILITY CONFIRMED?"}
+    S1_NOFIT["3a · COURTESY REDIRECT
+    Pointed to alternative supports
+    No file opened"]
+    S2["4 · FILE OPEN
+    Lightweight registration
+    Family-relationship surfacing on name entry
+    Possibly-related records suggested before a new file is created"]
+
+    C1["5 · CASEWORKER ASSIGNED
+    Caseload-balanced assignment by the Services Director
+    Caseworker becomes the strategic case planner"]
+    C2["6 · INITIAL FAMILY MEETING
+    Story, history, court-order status, immediate needs
+    Court orders attached to the file"]
+    C3{"7 · WHICH SUPPORTS DOES THIS FAMILY NEED?"}
+    C4["8 · CASE NOTES AND CONTACT NOTES
+    Caseworker logs every meaningful interaction
+    Documents and receipts attach to the file"]
+    C5["9 · ONGOING CASE PLANNING
+    Case is reviewed and re-routed as the family's situation evolves
+    Caseworker remains the spine for the life of the file"]
+
+    P1["10 · COMMUNITY SUPPORT WORKER REFERRAL
+    Practical-side support: medical, transportation, household routines, school
+    Has its own intake form
+    Initial three-way meet-and-greet with the caseworker"]
+    P2["11 · COUNSELLOR REFERRAL
+    One-on-one counselling on the caseworker's referral
+    Counsellor sees only their own assigned files"]
+    P3["12 · PRESERVATION TEAM REFERRAL
+    Restorative-justice work
+    Family-circle facilitation"]
+
+    H1["13 · COPPER DRIVE HOUSE ADMISSION SCREEN
+    Criteria documents reviewed
+    Confidentiality and rights paperwork signed"]
+    H2{"14 · ADMITTED?"}
+    H2_DECLINE["14a · NOT ADMITTED
+    Family stays on caseworker support"]
+    H3["15 · IN RESIDENCE
+    Programming modules tracked through to completion
+    Case notes by housing staff plus the assigned caseworker"]
+    H4["16 · DISCHARGE
+    Planned exit when programming and goals are met
+    Or written-warning sequence followed by formal discharge if the tenancy agreement is breached"]
+
+    E1["17 · COMMUNITY ENGAGEMENT MEMO BOARD
+    Monthly calendar of recurring and one-off events
+    Posters and reminders posted internally
+    Caseworkers reshare with the families they support"]
+    E2["18 · EVENT ATTENDANCE
+    Head-count only
+    Names not tracked at the file level"]
+    E3["19 · CLIENT-LINKED EXPENSE LOG
+    Receipts uploaded by the team that incurred the expense
+    Tagged to the event or to a family file
+    Visible to finance for monthly budget review"]
+
+    R1["20 · MONTHLY CASEWORKER REPORTING
+    Per-caseworker monthly form
+    Auto-tagged from casework activity"]
+    R2["21 · ROLLED-UP REPORTING
+    Funder-facing numbers
+    Active-file count · court-order distribution · support-type breakdown"]
+    R3["22 · HOLD STATE
+    File remains open even when the family is not actively engaged
+    A file stays open as long as the person wants access to services"]
+    S3["23 · COURT-ORDER EXPIRY ALERT
+    Surfaced before the order ends
+    Caseworker actions before the family ages out of an existing order"]
+
+    F1 --> F2 --> S1
+    S1 -->|"Out of criteria"| S1_NOFIT
+    S1 -->|"Eligible"| S2
+    M1 -.->|"Record dropped into the casework file"| S2
+    S2 --> C1 --> C2 --> C3
+    C3 -->|"Practical-side need"| P1
+    C3 -->|"Counselling need"| P2
+    C3 -->|"Restorative-justice need"| P3
+    C3 -->|"Transitional housing need"| H1
+    C3 -->|"Caseworker-only"| C4
+    H1 --> H2
+    H2 -->|"Not admitted"| H2_DECLINE
+    H2 -->|"Admitted"| H3 --> H4
+    P1 --> C4
+    P2 --> C4
+    P3 --> C4
+    H4 -.->|"Family continues on caseworker support"| C4
+    C4 --> C5
+    C5 -.->|"Re-route as needs change"| C3
+    C4 -.->|"Cross-cutting"| E1
+    E1 --> E2
+    E1 -.->|"Spending tied to event"| E3
+    C4 -.->|"Receipts attached to family file"| E3
+    C4 --> R1 --> R2
+    C5 -.->|"Inactive engagement"| R3
+    R3 -.->|"Family returns; same file"| C4
+    C2 -.->|"Court-order tracking starts here"| S3
+    S3 -.->|"Surface before expiry"| C5
+
+    classDef family fill:#E8F4FD,stroke:#2196F3,stroke-width:2px,color:#1565C0
+    classDef system fill:#FFF3E0,stroke:#FF9800,stroke-width:2px,color:#E65100
+    classDef casework fill:#E8F5E9,stroke:#4CAF50,stroke-width:2px,color:#2E7D32
+    classDef specialist fill:#F3E5F5,stroke:#9C27B0,stroke-width:2px,color:#6A1B9A
+    classDef housing fill:#FFF8E1,stroke:#FFC107,stroke-width:2px,color:#F57F17
+    classDef engagement fill:#FCE4EC,stroke:#E91E63,stroke-width:2px,color:#880E4F
+    classDef exit fill:#FFEBEE,stroke:#F44336,stroke-width:2px,color:#B71C1C
+
+    class F1,F2 family
+    class S1,S2,S3,M1 system
+    class C1,C2,C3,C4,C5 casework
+    class P1,P2,P3 specialist
+    class H1,H2,H3 housing
+    class E1,E2,E3 engagement
+    class S1_NOFIT,H2_DECLINE,H4,R1,R2,R3 exit
+        </div>
+    </div>
+
+    <div class="context">
+        <h2>A note on terminology</h2>
+        <p>The diagram uses <strong>file</strong> as a shared term for what other agencies might call a case or client record. <strong>Modules</strong> is used for the curriculum that families and youth complete, particularly during a Copper Drive House stay. The named streams are <strong>Casework Team</strong>, <strong>Community Support Workers</strong>, <strong>Community Engagement Team</strong>, <strong>Preservation team</strong>, and <strong>Copper Drive House</strong>. We'd like to walk through these — and the difference between a lightweight <strong>registration</strong> at file-open and the more formal <strong>intake</strong> the housing team and Community Support Workers run — with you in person on our next call.</p>
+        <h3>For reference</h3>
+        <ul>
+            <li><strong>Universal eligibility:</strong> a child or youth connected to the nation. Eligible roles are parent, caregiver, the child or youth, or someone aged out of care.</li>
+            <li><strong>Two entry paths:</strong> self-referral (the main door) and contact prompted by an MCFD legal duty to advise (voluntary uptake — the family chooses whether to engage).</li>
+            <li><strong>No formal intake on the casework side.</strong> A file is opened when someone connected to the nation comes in for support. Copper Drive House and Community Support Workers each have their own intake or admission paperwork.</li>
+            <li><strong>Each child has their own file</strong> because each child carries their own court status. A parent is also their own file. Linked siblings, parents, and caregivers are surfaced together at file-open and across the working file.</li>
+            <li><strong>Court orders</strong> are stored on the family file, with access limited to the casework team and senior leadership.</li>
+            <li><strong>Event attendance</strong> in Community Engagement is captured as a head-count, not a named list.</li>
+            <li><strong>Monthly reporting</strong> is per-caseworker; the funder-facing roll-up is a count of active files, court-order distribution, and a breakdown of supports offered.</li>
+            <li><strong>A file stays open as long as the family wants access</strong>; there is no formal discharge from casework. Copper Drive House is the only stream with a discharge path.</li>
+        </ul>
+        <div class="callout">
+            Outcome indicators are still being shaped together. The build will use the indicators you stand behind — needs met, families served vs individuals served, court-order coverage, programming completion, engagement reach — and absorb refinements as the reporting set firms up.
+        </div>
+    </div>
+
+    <div class="questions">
+        <h2>Questions for your team to think through</h2>
+        <p class="intro">These are the spots where we need your direction before we start configuring. No right answers — just pick what feels right for how your team actually works. If you're unsure, flag it and we'll talk through it together on the next call.</p>
+        <ol>
+            <li><strong>File-open minimum.</strong> When the casework team opens a new file, what is the smallest set of details that should be captured on the spot — name and household, or also contact details, court status, and the connecting child? Knowing the floor helps us keep the file-open form short.</li>
+            <li><strong>Family relationship surfacing.</strong> When typing a new name during file open, what should the system suggest — possible siblings only, possible parents and caregivers, or the broader family network? And how confident should a suggestion be before it shows?</li>
+            <li><strong>Caseworker assignment.</strong> Should new files be auto-assigned to the caseworker whose specialization matches the file type, suggested for the Services Director's confirmation, or always assigned manually?</li>
+            <li><strong>Cross-team referral path.</strong> When a caseworker decides a family also needs a Community Support Worker, the Preservation team, or counselling, should the referral go through the Services Director for approval each time, or should the caseworker create the referral directly and notify the Services Director?</li>
+            <li><strong>Court-order alert window.</strong> How far ahead of an expiry should the system flag a court order — thirty days, sixty days, ninety days? And who should receive the alert: the caseworker only, or the caseworker plus the Services Director?</li>
+            <li><strong>Copper Drive House status set.</strong> What are the statuses a resident moves through from first contact to exit — applied, approved, admitted, in-residence, transitioning out, exited — and which of those should be visible to the assigned caseworker outside the housing team?</li>
+            <li><strong>Programming module structure.</strong> For a Copper Drive House resident, are required modules a fixed checklist for everyone, a tailored plan per resident, or a mix of mandatory plus optional? And how is completion captured — a date, an outcome note, an attached document, or all three?</li>
+            <li><strong>Community Engagement memo board.</strong> What should the home view look like when a staff member opens it — this month's calendar, a feed of the latest posts, a grid of upcoming events, or all three?</li>
+            <li><strong>Engagement spend tagging.</strong> When a receipt is uploaded for an engagement event, who tags it to the event — the staff member who bought the item, or finance after the fact?</li>
+            <li><strong>Reporting view priorities.</strong> Of the monthly views — families served, court-order mix, services provided, MCFD-involvement count, programming completion, engagement reach — which two or three should be the default dashboard the Services Director opens?</li>
+        </ol>
+    </div>
+
+    <div class="footer">
+        <p>HelpSeeker Technologies · Mareto Platform · Galgapothla Implementation · Target go-live: to be confirmed</p>
+    </div>
+
+</div>
+
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'default',
+        flowchart: {
+            useMaxWidth: true,
+            htmlLabels: true,
+            curve: 'basis',
+            padding: 20,
+            nodeSpacing: 30,
+            rankSpacing: 50
+        },
+        themeVariables: {
+            fontSize: '13px',
+            fontFamily: 'Lato, Segoe UI, sans-serif'
+        }
+    });
+</script>
+
+</body>
+</html>
